@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Employee {
+        constructor(firstName, lastName, yearsWorked) {
+          this.firstName = firstName;
+          this.lastName = lastName;
+          this.yearsWorked = yearsWorked;
+        }
+      }
+
+      Employee.prototype.getDetails = function () {
+        return `${this.firstName} ${this.lastName} has worked at the company for ${this.yearsWorked} years.`;
+      };
+
+      const employee1 = new Employee("Alice", "Smith", 5);
+      const employee2 = new Employee("Marcus", "Chen", 12);
+      const employee3 = new Employee("Sarah", "Johnson", 2);
+
+      const employeeList = [employee1, employee2, employee3];
+
+      employeeList.forEach((emp) => {
+        console.log(emp.getDetails());
+      });
+    </script> 
+  </body>
+</html>

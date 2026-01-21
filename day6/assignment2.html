@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Order {
+        #burgerPrice = 12.5;
+        #fryPrice = 4.75;
+
+        constructor(burgerQty, fryQty) {
+          this.burgerQty = burgerQty;
+          this.fryQty = fryQty;
+        }
+
+        calculateTotal() {
+          return (
+            this.burgerQty * this.#burgerPrice + this.fryQty * this.#fryPrice
+          );
+        }
+
+        get totalValue() {
+          return this.calculateTotal();
+        }
+      }
+
+      const order1 = new Order(2, 1);
+      const order2 = new Order(0, 4); 
+      const order3 = new Order(10, 10);
+
+      console.log(`Order 1 Total: $${order1.totalValue.toFixed(2)}`);
+      console.log(`Order 2 Total: $${order2.totalValue.toFixed(2)}`);
+      console.log(`Order 3 Total: $${order3.totalValue.toFixed(2)}`);
+    </script>
+  </body>
+</html>

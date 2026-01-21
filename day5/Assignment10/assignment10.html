@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="question">How to do ? <button>expand</button></div>
+    <div id="answer">something</div>
+
+    <script>
+        const questionDiv = document.getElementById('question');
+        const answerDiv = document.getElementById('answer');
+        const button = questionDiv.querySelector('button');
+
+        button.addEventListener('click', () => {
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.textContent = 'collapse';
+            } else {
+                answerDiv.style.display = 'none';
+                button.textContent = 'expand';
+            }
+        });
+
+        answerDiv.style.display = 'none';
+    </script>
+</body>
+</html>

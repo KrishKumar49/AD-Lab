@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">Hover over me</button>
+
+    <script>
+        const button = document.getElementById('btn');
+        function changeColor() {
+            colors = {
+                "red" : "RED",
+                "blue" : "BLUE",
+                "green" : "GREEN",
+                "yellow" : "YELLOW",
+                "pink" : "PINK",
+                "purple" : "PURPLE",
+                "orange" : "ORANGE",
+                "brown" : "BROWN",
+                "grey" : "GREY",
+            };
+            const colorKeys = Object.keys(colors);
+            const randomIndex = Math.floor(Math.random() * colorKeys.length);
+            const randomColor = colorKeys[randomIndex];
+            button.style.backgroundColor = randomColor;
+            button.style.color = 'black';
+            button.innerText = `Color: ${colors[randomColor]}`;
+        }
+        
+        button.addEventListener('mouseenter', changeColor);
+    </script>
+</body>
+</html>

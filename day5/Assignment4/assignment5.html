@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="clock-container">
+        <span id="hrs"></span>
+        <span id="mins"></span>
+        <span id="secs"></span>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours());
+            const minutes = String(now.getMinutes());
+            const seconds = String(now.getSeconds());
+
+            document.getElementById('hrs').textContent = hours;
+            document.getElementById('mins').textContent = minutes;
+            document.getElementById('secs').textContent = seconds;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

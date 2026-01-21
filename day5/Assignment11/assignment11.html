@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #square {
+            width: 50px;
+            height: 50px;
+            background-color: blue;
+            position: relative;
+        }
+    </style>
+        
+</head>
+<body>
+    <button id="animateBtn">Animate</button>
+    <div id="square"></div>
+
+    <script>
+        const button = document.getElementById('animateBtn');
+        const square = document.getElementById('square');
+
+        button.addEventListener('click', () => {
+            let position = 0;
+            const interval = setInterval(() => {
+                if (position >= 300) {
+                    clearInterval(interval);
+                } else {
+                    position += 5;
+                    square.style.left = position + 'px';
+                }
+            }, 30);
+        });
+    </script>
+</body>
+</html>
+
+<!-- 10. Problem Statement: Create a program where clicking on a button animates an element (e.g., move a square across the screen). -->
